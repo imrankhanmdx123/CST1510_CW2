@@ -7,7 +7,7 @@ I made this application specifically desgined to display COVID-19 data in differ
 ## Run it
 
 ```bash
-uv pip install requests pandas bcrypt streamlit openai
+uv pip install -r requirements.txt
 python fetch_data.py
 python load_data.py
 python -m streamlit run main.py
