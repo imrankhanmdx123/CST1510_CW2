@@ -1,3 +1,4 @@
+
 """
 pages/3_Manage.py - Week 11: add, edit and delete rows.
 """
@@ -6,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from app_model.db import connect_database
+from app_model.covid_record import COVIDRecord
 from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record
 from app_model.session import require_login
 
@@ -34,7 +36,8 @@ with add_tab:
             else:
                 values[column] = st.text_input(column)
         if st.form_submit_button("Add row"):
-            add_record(conn, values)
+            record = COVIDRecord(**values)
+            add_record(conn, record.to_dict())
             st.success("Row added.")
 
 with edit_tab:
